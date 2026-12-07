@@ -1,6 +1,8 @@
 import "./styles.css";
 import { EXAM_DATA, RANGE_HOURS, RATIONALE } from "./data";
+import { renderCaseStudyView, renderFigmaView } from "./views";
 import type {
+  AppView,
   ExamType,
   ExperimentId,
   PermissionKey,
@@ -9,6 +11,9 @@ import type {
   ScreenRange,
   ToggleKey,
 } from "./types";
+
+let currentView: AppView = "prototype";
+let figmaEmbedMode: "design" | "proto" = "design";
 
 const state: PrototypeState = {
   exp: "A",
@@ -772,12 +777,61 @@ function resetCurrentFlow(): void {
 }
 
 function render(): void {
-  document.querySelectorAll<HTMLElement>(".exp-tab").forEach((tab) => {
-    tab.classList.toggle("active", tab.dataset.exp === state.exp);
+  document.querySelectorAll<HTMLElement>(".view-tab").forEach((tab) => {
+    tab.classList.toggle("active", tab.dataset.view === currentView);
   });
-  renderScreen();
-  renderRationale();
+
+  const protoStage = getEl("protoStage");
+  const expSubbar = getEl("expSubbar");
+  const resetBtn = getEl("resetBtn");
+  const docView = getEl("docView");
+
+  if (currentView === "prototype") {
+    protoStage.classList.remove("hidden");
+    expSubbar.classList.remove("hidden");
+    resetBtn.classList.remove("hidden");
+    docView.classList.add("hidden");
+
+    document.querySelectorAll<HTMLElement>(".exp-tab").forEach((tab) => {
+      tab.classList.toggle("active", tab.dataset.exp === state.exp);
+    });
+    renderScreen();
+    renderRationale();
+  } else {
+    protoStage.classList.add("hidden");
+    expSubbar.classList.add("hidden");
+    resetBtn.classList.add("hidden");
+    docView.classList.remove("hidden");
+
+    if (currentView === "figma") {
+      docView.innerHTML = renderFigmaView(figmaEmbedMode);
+      docView.querySelectorAll<HTMLElement>("[data-figma-mode]").forEach((btn) => {
+        btn.onclick = () => {
+          figmaEmbedMode =
+            btn.dataset.figmaMode === "proto" ? "proto" : "design";
+          render();
+        };
+      });
+    } else {
+      docView.innerHTML = renderCaseStudyView();
+      const jumpBtn = document.getElementById("jumpToProtoBtn");
+      if (jumpBtn) {
+        jumpBtn.onclick = () => {
+          currentView = "prototype";
+          render();
+        };
+      }
+    }
+  }
 }
+
+document.querySelectorAll<HTMLElement>(".view-tab").forEach((tab) => {
+  tab.onclick = () => {
+    stopTimer();
+    currentView = (tab.dataset.view as AppView) ?? "prototype";
+    render();
+  };
+});
 
 document.querySelectorAll<HTMLElement>(".exp-tab").forEach((tab) => {
   tab.onclick = () => {

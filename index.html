@@ -16,10 +16,25 @@
         <div class="brand-dot" aria-hidden="true"></div>
         <div>
           <h1 class="brand-title">Regain Onboarding Redesign</h1>
-          <p class="brand-sub">3 Hypothesis-Driven Experiments · Interactive Prototype</p>
+          <p class="brand-sub">3 Experiments · Clickable Prototype, Figma &amp; Case Study</p>
         </div>
       </div>
 
+      <nav class="view-tabs" aria-label="Main sections">
+        <button class="view-tab active" data-view="prototype">Interactive Prototype</button>
+        <button class="view-tab" data-view="figma">Figma File &amp; Flows</button>
+        <button class="view-tab" data-view="case-study">Founder Case Study</button>
+      </nav>
+
+      <div class="topbar-actions">
+        <a class="action-pill action-link" href="https://www.figma.com/design/8WkiqyWWlZGh8Z3Nta1cgi/Untitled?node-id=0-1" target="_blank" rel="noreferrer">Figma ↗</a>
+        <a class="action-pill action-link" href="https://github.com/yashdesignhub/regain-onboarding-redesign" target="_blank" rel="noreferrer">GitHub ↗</a>
+        <button id="resetBtn" class="action-pill" title="Restart current experiment">↺ Restart Flow</button>
+      </div>
+    </header>
+
+    <!-- Experiment Switcher Bar (Prototype View) -->
+    <div id="expSubbar" class="exp-subbar">
       <nav class="exp-tabs" aria-label="Experiment versions">
         <button class="exp-tab active" data-exp="A">
           <span class="tab-tag">Exp A</span>
@@ -34,14 +49,10 @@
           <span class="tab-name">Interactive Loss-to-Gain</span>
         </button>
       </nav>
+    </div>
 
-      <div class="topbar-actions">
-        <button id="resetBtn" class="action-pill" title="Restart current experiment">↺ Restart Flow</button>
-      </div>
-    </header>
-
-    <!-- Main Split Stage -->
-    <main class="stage">
+    <!-- Main Split Stage (Prototype View) -->
+    <main id="protoStage" class="stage">
       <!-- Center Interactive Android Viewport -->
       <section class="phone-column" aria-label="Interactive mobile prototype">
         <div class="phone-frame">
@@ -103,6 +114,9 @@
         </div>
       </aside>
     </main>
+
+    <!-- Figma & Case Study Container -->
+    <section id="docView" class="hidden" aria-live="polite"></section>
   </div>
 
   <script type="module" src="/src/main.ts"></script>

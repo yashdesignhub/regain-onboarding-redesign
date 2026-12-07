@@ -1,3 +1,5 @@
+export type AppView = "prototype" | "figma" | "case-study";
+
 export type ExperimentId = "A" | "B" | "C";
 
 export type ExamType = "UPSC" | "NEET" | "IIT JEE" | "Other";
