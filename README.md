@@ -8,7 +8,7 @@
 
 | Deliverable | Where to Open | What's Inside |
 | :--- | :--- | :--- |
-| **Live Clickable Prototype (All 3 Versions)** | [Open `index.html`](./index.html) *(TypeScript + Vite app deployed on Vercel)* | Interactive TypeScript mobile simulator for **Exp A**, **Exp B**, and **Exp C** with live screen-time math, simulated Android Settings spotlight, tactile distraction locks, 2-min focus sprint timer, and a live **"What Changed & Why"** reviewer drawer. |
+| **Live Clickable Prototype (All 3 Versions)** | [Open Live App on Vercel](https://regain-onboarding-redesign.vercel.app) *(also [source](./index.html))* | Interactive TypeScript + Vite mobile simulator for **Exp A**, **Exp B**, and **Exp C** with live screen-time math, simulated Android Settings spotlight, tactile distraction locks, 2-min focus sprint timer, and a live **"What Changed & Why"** reviewer drawer. |
 | **Figma Design & Interactive Prototype** | [Open Figma File](https://www.figma.com/design/8WkiqyWWlZGh8Z3Nta1cgi/Untitled?node-id=0-1) | Componentized dark-emerald Design System (`Regain Tokens` + reusable components) + **3 wired Prototype Flows** (5 screens each, `PUSH LEFT` / `DISSOLVE` / `BACK` navigation). |
 | **Founder-Ready Case Study** | [Read `CASE_STUDY.md`](./CASE_STUDY.md) | Full audit of Regain's live Android onboarding recording, 10 observed drop-off risks, experiment hypotheses, metrics to track, and recommended ship sequence. |
 | **Figma Spec & Prototype Map** | [Read `FIGMA.md`](./FIGMA.md) | Node map of the Design System, all 3 Figma Sections, and wired prototype transitions. |
