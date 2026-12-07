@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Regain App — Onboarding Redesign (3 Interactive Experiments)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Top Reviewer Header -->
+    <header class="topbar">
+      <div class="brand-cluster">
+        <div class="brand-dot" aria-hidden="true"></div>
+        <div>
+          <h1 class="brand-title">Regain Onboarding Redesign</h1>
+          <p class="brand-sub">3 Hypothesis-Driven Experiments · Interactive Prototype</p>
+        </div>
+      </div>
+
+      <nav class="exp-tabs" aria-label="Experiment versions">
+        <button class="exp-tab active" data-exp="A">
+          <span class="tab-tag">Exp A</span>
+          <span class="tab-name">Value-First Fast-Track</span>
+        </button>
+        <button class="exp-tab" data-exp="B">
+          <span class="tab-tag">Exp B</span>
+          <span class="tab-name">Trust-Engineered Permissions</span>
+        </button>
+        <button class="exp-tab" data-exp="C">
+          <span class="tab-tag">Exp C</span>
+          <span class="tab-name">Interactive Loss-to-Gain</span>
+        </button>
+      </nav>
+
+      <div class="topbar-actions">
+        <button id="resetBtn" class="action-pill" title="Restart current experiment">↺ Restart Flow</button>
+      </div>
+    </header>
+
+    <!-- Main Split Stage -->
+    <main class="stage">
+      <!-- Center Interactive Android Viewport -->
+      <section class="phone-column" aria-label="Interactive mobile prototype">
+        <div class="phone-frame">
+          <div class="status-bar">
+            <span class="sb-time">10:25</span>
+            <div class="sb-icons">
+              <span>5G</span>
+              <span class="battery-pill">88%</span>
+            </div>
+          </div>
+
+          <!-- Dynamic Screen Content -->
+          <div id="phoneScreen" class="phone-screen"></div>
+
+          <!-- Toast / Modal Overlay inside phone -->
+          <div id="phoneModal" class="phone-modal hidden" role="dialog" aria-modal="true"></div>
+        </div>
+
+        <div class="step-dots" id="stepDots" aria-label="Step progress"></div>
+      </section>
+
+      <!-- Right Side: Founder / Reviewer Rationale Panel -->
+      <aside class="rationale-panel" aria-label="Design rationale and metrics">
+        <div class="panel-card highlight-card">
+          <div class="panel-badge" id="rationaleBadge">EXPERIMENT A · STEP 1</div>
+          <h2 class="panel-heading" id="rationaleTitle">Loading...</h2>
+          <p class="panel-copy" id="rationaleSummary"></p>
+        </div>
+
+        <div class="metrics-strip">
+          <div class="metric-tile">
+            <span class="metric-label">Current App</span>
+            <strong class="metric-val bad" id="metricBefore">~28 taps / ~5m</strong>
+          </div>
+          <div class="metric-tile">
+            <span class="metric-label">This Experiment</span>
+            <strong class="metric-val good" id="metricAfter">4 steps / ~50s</strong>
+          </div>
+          <div class="metric-tile">
+            <span class="metric-label">Your Taps</span>
+            <strong class="metric-val" id="tapCounter">0</strong>
+          </div>
+        </div>
+
+        <div class="panel-card">
+          <h3 class="section-label">What Changed &amp; Why</h3>
+          <ul class="rationale-list" id="rationaleBullets"></ul>
+        </div>
+
+        <div class="panel-card">
+          <h3 class="section-label">A/B Experiment Hypothesis</h3>
+          <p class="panel-copy" id="hypothesisText"></p>
+          <div class="kpi-row" id="kpiChips"></div>
+        </div>
+
+        <div class="panel-card comparison-card">
+          <h3 class="section-label">Quick Switch Steps</h3>
+          <div class="step-jump-row" id="stepJumpRow"></div>
+        </div>
+      </aside>
+    </main>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
