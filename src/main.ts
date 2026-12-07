@@ -1,18 +1,16 @@
-const EXAM_DATA = {
-  UPSC: { aspirants: "5,76,793", seats: "~1,000", odds: "< 1%" },
-  NEET: { aspirants: "23,33,000", seats: "~1,15,000", odds: "~4.9%" },
-  "IIT JEE": { aspirants: "14,15,000", seats: "~17,740", odds: "~1.2%" },
-  Other: { aspirants: "10,00,000+", seats: "Top 1%", odds: "Competitive" },
-};
+import "./styles.css";
+import { EXAM_DATA, RANGE_HOURS, RATIONALE } from "./data";
+import type {
+  ExamType,
+  ExperimentId,
+  PermissionKey,
+  PrototypeState,
+  ScheduleSlot,
+  ScreenRange,
+  ToggleKey,
+} from "./types";
 
-const RANGE_HOURS = {
-  "3–6h": { mid: 4.5, months: "2.3", gain: "+2.0" },
-  "6–9h": { mid: 7.5, months: "3.8", gain: "+3.5" },
-  "9–12h": { mid: 10.5, months: "5.3", gain: "+4.5" },
-  "12h+": { mid: 12.5, months: "6.3", gain: "+5.5" },
-};
-
-const state = {
+const state: PrototypeState = {
   exp: "A",
   step: 0,
   taps: 0,
@@ -44,136 +42,15 @@ const state = {
   timerInterval: null,
 };
 
-const RATIONALE = {
-  A: {
-    before: "~28 taps / ~5m",
-    after: "4 steps / ~50s",
-    hypothesis:
-      "Collapsing the 17 passive particle screens into 1 personalized Reality Card and delaying attribution + paywall until after the first 2-min focus win will cut onboarding abandonment by 35–45%.",
-    kpis: ["Onboarding Completion Rate", "Time-to-First-Block", "Day-0 Sprint Completion"],
-    steps: [
-      {
-        title: "A1 · Instant Goal + Clear Multi-Select",
-        summary: "Combines exam, screen-time range, and distraction picks on one fast screen with real square checkboxes.",
-        bullets: [
-          "Removed 'How did you hear about Regain?' from Step 1 — zero value to a new user at second 1.",
-          "Fixed the video bug where Q5 asked 'biggest distraction' (singular) with radio circles while behaving as multi-select.",
-          "Merged 2 redundant Rega welcome taps into 1 crisp header.",
-        ],
-      },
-      {
-        title: "A2 · Dynamic Reality Card (17 → 1)",
-        summary: "Replaces 17 Continue-gated particle screens (~2 mins of passive waiting) with 1 scannable, dynamically calculated card.",
-        bullets: [
-          "Fixes the math exaggeration bug where selecting '9–12 hours' hardcoded '12 hours' across 3 screens.",
-          "Keeps Regain's signature emotional punch (5,76,793 aspirants vs ~1,000 seats) without Continue-button lockouts.",
-          "Pairs the loss reality directly with Regain's positive recovery gain (+4.5 hrs/day).",
-        ],
-      },
-      {
-        title: "A3 · Honest 3-Step Permission Checklist",
-        summary: "Replaces the misleading 'Complete the last step' CTA with a transparent 3-step tracker.",
-        bullets: [
-          "Shows real progress (Done / Allow / Next) instead of surprising users with 3 sequential Android settings detours.",
-          "Adds an explicit 'Scroll to Regain & toggle ON' hint before opening Android Settings.",
-          "Keeps trust badges static and legible rather than rotating randomly.",
-        ],
-      },
-      {
-        title: "A4 · Pre-Configured Blocker → First Win",
-        summary: "Eliminates the 11-second dead loading spinner and auto-applies Q1 choices before the 2-min sprint.",
-        bullets: [
-          "Pre-enables YouTube Shorts & Reels blocking from earlier answers (fixes current app defaulting Block Shorts to OFF).",
-          "Lets user complete a real 2-min focus win BEFORE pitching Regain Pro.",
-        ],
-      },
-    ],
-  },
-  B: {
-    before: "Blind Settings Exit",
-    after: "Guided Trust Flow",
-    hypothesis:
-      "Eliminating the mid-permission Google Sign-In interruption, previewing Android's 'Display over other apps' list, and killing the 11s spinner will boost all-3-permission grant rates by +25%.",
-    kpis: ["Permission Grant Rate", "Settings Return Rate", "Google Auth Conversion"],
-    steps: [
-      {
-        title: "B1 · Privacy-First Permission Intro",
-        summary: "Explains why all 3 Android permissions work together and guarantees data stays 100% on-device.",
-        bullets: [
-          "Removes the surprise 'Sign in to save your progress' sheet that currently interrupts Usage Access.",
-          "Consolidates DPIIT, Google Accelerator, and 50L+ student proof into a calm, static strip.",
-        ],
-      },
-      {
-        title: "B2 · Interactive Android Settings Spotlight",
-        summary: "Rehearses the exact Android 'Display over other apps' list before leaving Regain.",
-        bullets: [
-          "In the recording (04:30), Android opens a 30+ app alphabetical list with zero guidance.",
-          "Try toggling 'Regain' in this simulated list — users know exactly what to tap before switching apps.",
-        ],
-      },
-      {
-        title: "B3 · Smart Pre-Populated Blocker",
-        summary: "Replaces the 11-second blank spinner (04:41–04:52) with instant smart toggles.",
-        bullets: [
-          "Auto-enables 'Block Shorts' and 'Study Mode' based on the user's earlier distraction picks.",
-          "Syncs remaining installed apps silently in the background without blocking the CTA.",
-        ],
-      },
-      {
-        title: "B4 · Post-Win Account Save",
-        summary: "Asks for Google Sign-In AFTER the user completes their 2-min focus sprint.",
-        bullets: [
-          "Now 'Save your progress' is truthful — the user actually has a completed sprint, schedule & blocked list to save.",
-          "Includes an explicit guest fallback so privacy-cautious users never hit a brick wall.",
-        ],
-      },
-    ],
-  },
-  C: {
-    before: "Hardcoded 12h + ₹1 Gift",
-    after: "Interactive + Honest",
-    hypothesis:
-      "Giving users interactive agency (live screen-time slider, tactile app locks, inline time picker) and replacing the '₹1 Gift' bait-and-switch with an earned trial will lift Day-1 retention & trial trust.",
-    kpis: ["Trial Start Rate", "Trial-to-Paid Retention", "Schedule Completion"],
-    steps: [
-      {
-        title: "C1 · Interactive Screen-Time Slider",
-        summary: "Turns passive red particle slides into a real-time calculator that fixes the hardcoded '12 hours' bug.",
-        bullets: [
-          "Drag the slider to test how lost months/year and reclaimed hours scale smoothly from 1h to 14h.",
-          "Preserves Regain's high-stakes exam framing while feeling personal and accurate.",
-        ],
-      },
-      {
-        title: "C2 · 1-Tap Tactile Distraction Lock",
-        summary: "Lets users visibly lock apps during onboarding rather than watching passive padlock animations.",
-        bullets: [
-          "Every tap immediately updates the blocker configuration carried into the home screen.",
-          "Distinguishes granular blocking (Shorts-only vs full app) right upfront.",
-        ],
-      },
-      {
-        title: "C3 · Schedule + Inline Custom Time Picker",
-        summary: "Fixes the missing custom time picker (03:40) and deletes the redundant confirmation screen (03:44).",
-        bullets: [
-          "Users can pick a preset slot AND fine-tune start/end times right inside the same card.",
-          "Saves a full extra tap and prevents 'I'll edit later' procrastination.",
-        ],
-      },
-      {
-        title: "C4 · Honest Earned Trial (No ₹1 Bait-and-Switch)",
-        summary: "Replaces 'A gift just for you! → Pay ₹1' with transparent UPI verification after a 2-min win.",
-        bullets: [
-          "Removes contradictory 'FREE trial with ₹1' copy — clearly states ₹1 UPI verification (refunded) & ₹299/mo after 7 days.",
-          "Preserves Regain's clever 'Ask Parent to Pay' flow tailored for Indian student buyers.",
-        ],
-      },
-    ],
-  },
-};
+function getEl<T extends HTMLElement>(id: string): T {
+  const el = document.getElementById(id);
+  if (!el) {
+    throw new Error(`Missing required element #${id}`);
+  }
+  return el as T;
+}
 
-function formatHour(h) {
+function formatHour(h: number): string {
   const whole = Math.floor(h);
   const mins = h % 1 === 0.5 ? "30" : "00";
   const period = whole >= 12 ? "PM" : "AM";
@@ -181,45 +58,45 @@ function formatHour(h) {
   return `${h12}:${mins} ${period}`;
 }
 
-function formatTimer(sec) {
+function formatTimer(sec: number): string {
   const m = Math.floor(sec / 60);
   const s = sec % 60;
   return `${String(m).padStart(2, "0")}:${String(s).padStart(2, "0")}`;
 }
 
-function bumpTap() {
+function bumpTap(): void {
   state.taps += 1;
-  document.getElementById("tapCounter").textContent = String(state.taps);
+  getEl("tapCounter").textContent = String(state.taps);
 }
 
-function stopTimer() {
-  if (state.timerInterval) {
-    clearInterval(state.timerInterval);
+function stopTimer(): void {
+  if (state.timerInterval !== null) {
+    window.clearInterval(state.timerInterval);
     state.timerInterval = null;
   }
   state.timerRunning = false;
 }
 
-function goStep(nextStep) {
+function goStep(nextStep: number): void {
   stopTimer();
   state.step = Math.max(0, Math.min(3, nextStep));
   closeModal();
   render();
 }
 
-function openModal(html) {
-  const modal = document.getElementById("phoneModal");
+function openModal(html: string): void {
+  const modal = getEl("phoneModal");
   modal.innerHTML = `<div class="modal-sheet">${html}</div>`;
   modal.classList.remove("hidden");
 }
 
-function closeModal() {
-  const modal = document.getElementById("phoneModal");
+function closeModal(): void {
+  const modal = getEl("phoneModal");
   modal.classList.add("hidden");
   modal.innerHTML = "";
 }
 
-function progressHeader(pct, label) {
+function progressHeader(pct: number, label: string): string {
   return `
     <div class="progress-header">
       <div class="progress-meta">
@@ -233,7 +110,7 @@ function progressHeader(pct, label) {
   `;
 }
 
-function regaAvatar() {
+function regaAvatar(): string {
   return `
     <div class="rega-avatar" aria-hidden="true">
       <div class="rega-cap"></div>
@@ -243,20 +120,34 @@ function regaAvatar() {
   `;
 }
 
-function renderScreen() {
-  const screen = document.getElementById("phoneScreen");
+function renderScreen(): void {
+  const screen = getEl("phoneScreen");
   const { exp, step } = state;
 
-  // EXPERIMENT A
   if (exp === "A") {
     if (step === 0) {
-      const chips = ["UPSC", "NEET", "IIT JEE", "Other"]
-        .map((e) => `<button class="chip-btn ${state.exam === e ? "active" : ""}" data-exam="${e}">${e}${state.exam === e ? " ✓" : ""}</button>`)
+      const exams: ExamType[] = ["UPSC", "NEET", "IIT JEE", "Other"];
+      const chips = exams
+        .map(
+          (e) =>
+            `<button class="chip-btn ${state.exam === e ? "active" : ""}" data-exam="${e}">${e}${state.exam === e ? " ✓" : ""}</button>`
+        )
         .join("");
-      const ranges = ["3–6h", "6–9h", "9–12h", "12h+"]
-        .map((r) => `<button class="range-btn ${state.range === r ? "active" : ""}" data-range="${r}">${r}${state.range === r ? " ✓" : ""}</button>`)
+
+      const rangeKeys: ScreenRange[] = ["3–6h", "6–9h", "9–12h", "12h+"];
+      const ranges = rangeKeys
+        .map(
+          (r) =>
+            `<button class="range-btn ${state.range === r ? "active" : ""}" data-range="${r}">${r}${state.range === r ? " ✓" : ""}</button>`
+        )
         .join("");
-      const opts = ["Shorts & Reels", "YouTube videos", "Texting & Chats", "Mobile games"]
+
+      const opts = [
+        "Shorts & Reels",
+        "YouTube videos",
+        "Texting & Chats",
+        "Mobile games",
+      ]
         .map((d) => {
           const on = state.distractions.includes(d);
           return `<button class="option-row ${on ? "checked" : ""}" data-dist="${d}"><span>${d}</span><span class="checkbox-square">${on ? "✓" : ""}</span></button>`;
@@ -330,12 +221,15 @@ function renderScreen() {
         </div>
       `;
     } else {
+      const blockedList = state.distractions.length
+        ? state.distractions
+        : ["Shorts & Reels", "YouTube videos"];
       screen.innerHTML = `
         ${progressHeader(100, "Ready · Pre-configured")}
         <span class="inline-pill">AUTO-CONFIGURED FROM YOUR ANSWERS</span>
         <h2 class="screen-title">Your 2-min focus shield is ready</h2>
         <div class="card card-dark">
-          ${(state.distractions.length ? state.distractions : ["Shorts & Reels", "YouTube videos"]).map((d) => `<div style="display:flex;justify-content:space-between;font-size:13px;"><strong>${d}</strong><span style="color:var(--lime);font-weight:700;">Blocked ✓</span></div>`).join("")}
+          ${blockedList.map((d) => `<div style="display:flex;justify-content:space-between;font-size:13px;"><strong>${d}</strong><span style="color:var(--lime);font-weight:700;">Blocked ✓</span></div>`).join("")}
         </div>
         <div class="timer-box">
           <span class="field-label" style="color:var(--lime-soft)">${state.timerDone ? "First Win Complete!" : "2-Min Focus Sprint"}</span>
@@ -355,7 +249,6 @@ function renderScreen() {
     }
   }
 
-  // EXPERIMENT B
   if (exp === "B") {
     if (step === 0) {
       screen.innerHTML = `
@@ -406,6 +299,15 @@ function renderScreen() {
       `;
     } else if (step === 2) {
       const t = state.toggles;
+      const ytRows: Array<[ToggleKey, string]> = [
+        ["ytShorts", "Block Shorts (auto-enabled)"],
+        ["ytStudy", "Study Mode (hide home feed)"],
+        ["ytBlockAll", "Block completely"],
+      ];
+      const igRows: Array<[ToggleKey, string]> = [
+        ["igReels", "Block Reels (auto-enabled)"],
+        ["msgMute", "Mute chat popups during focus"],
+      ];
       screen.innerHTML = `
         ${progressHeader(90, "Instant Setup · No Waiting")}
         <span class="inline-pill">ELIMINATES 11-SEC DEAD SPINNER</span>
@@ -413,21 +315,20 @@ function renderScreen() {
         <p class="screen-sub">Matched to your choices while remaining apps sync in background.</p>
         <div class="card card-dark">
           <strong style="font-size:14px;">YouTube (Smart Mode)</strong>
-          ${[
-            ["ytShorts", "Block Shorts (auto-enabled)"],
-            ["ytStudy", "Study Mode (hide home feed)"],
-            ["ytBlockAll", "Block completely"],
-          ]
-            .map(([k, lbl]) => `<div style="display:flex;justify-content:space-between;align-items:center;"><span style="font-size:13px;color:${t[k] ? "#fff" : "var(--text-secondary)"}">${lbl}</span><button class="toggle-switch ${t[k] ? "on" : ""}" data-toggle="${k}"><span class="toggle-knob"></span></button></div>`)
+          ${ytRows
+            .map(
+              ([k, lbl]) =>
+                `<div style="display:flex;justify-content:space-between;align-items:center;"><span style="font-size:13px;color:${t[k] ? "#fff" : "var(--text-secondary)"}">${lbl}</span><button class="toggle-switch ${t[k] ? "on" : ""}" data-toggle="${k}"><span class="toggle-knob"></span></button></div>`
+            )
             .join("")}
         </div>
         <div class="card card-dark">
           <strong style="font-size:14px;">Instagram &amp; Messaging</strong>
-          ${[
-            ["igReels", "Block Reels (auto-enabled)"],
-            ["msgMute", "Mute chat popups during focus"],
-          ]
-            .map(([k, lbl]) => `<div style="display:flex;justify-content:space-between;align-items:center;"><span style="font-size:13px;color:${t[k] ? "#fff" : "var(--text-secondary)"}">${lbl}</span><button class="toggle-switch ${t[k] ? "on" : ""}" data-toggle="${k}"><span class="toggle-knob"></span></button></div>`)
+          ${igRows
+            .map(
+              ([k, lbl]) =>
+                `<div style="display:flex;justify-content:space-between;align-items:center;"><span style="font-size:13px;color:${t[k] ? "#fff" : "var(--text-secondary)"}">${lbl}</span><button class="toggle-switch ${t[k] ? "on" : ""}" data-toggle="${k}"><span class="toggle-knob"></span></button></div>`
+            )
             .join("")}
         </div>
         <p class="screen-sub" style="font-size:11px;color:var(--lime-soft)">⟳ Syncing 24 remaining installed apps in background...</p>
@@ -455,7 +356,6 @@ function renderScreen() {
     }
   }
 
-  // EXPERIMENT C
   if (exp === "C") {
     if (step === 0) {
       const lostMo = (state.sliderHours * 0.505).toFixed(1);
@@ -516,7 +416,7 @@ function renderScreen() {
         </div>
       `;
     } else if (step === 2) {
-      const slots = [
+      const slots: Array<[ScheduleSlot, number, number]> = [
         ["Morning", 6, 8],
         ["Afternoon", 14, 16.5],
         ["Evening", 18, 20],
@@ -579,7 +479,7 @@ function renderScreen() {
   bindScreenEvents();
 }
 
-function bindScreenEvents() {
+function bindScreenEvents(): void {
   const backBtn = document.getElementById("backBtn");
   if (backBtn) {
     backBtn.onclick = () => {
@@ -599,26 +499,26 @@ function bindScreenEvents() {
     };
   }
 
-  document.querySelectorAll("[data-exam]").forEach((el) => {
+  document.querySelectorAll<HTMLElement>("[data-exam]").forEach((el) => {
     el.onclick = () => {
       bumpTap();
-      state.exam = el.dataset.exam;
+      state.exam = el.dataset.exam as ExamType;
       render();
     };
   });
 
-  document.querySelectorAll("[data-range]").forEach((el) => {
+  document.querySelectorAll<HTMLElement>("[data-range]").forEach((el) => {
     el.onclick = () => {
       bumpTap();
-      state.range = el.dataset.range;
+      state.range = el.dataset.range as ScreenRange;
       render();
     };
   });
 
-  document.querySelectorAll("[data-dist]").forEach((el) => {
+  document.querySelectorAll<HTMLElement>("[data-dist]").forEach((el) => {
     el.onclick = () => {
       bumpTap();
-      const d = el.dataset.dist;
+      const d = el.dataset.dist ?? "";
       if (state.distractions.includes(d)) {
         state.distractions = state.distractions.filter((x) => x !== d);
       } else {
@@ -628,10 +528,11 @@ function bindScreenEvents() {
     };
   });
 
-  document.querySelectorAll("[data-perm]").forEach((el) => {
+  document.querySelectorAll<HTMLElement>("[data-perm]").forEach((el) => {
     el.onclick = () => {
       bumpTap();
-      state.perms[el.dataset.perm] = true;
+      const k = el.dataset.perm as PermissionKey;
+      state.perms[k] = true;
       render();
     };
   });
@@ -643,7 +544,7 @@ function bindScreenEvents() {
       if (!state.timerRunning) {
         state.timerRunning = true;
         render();
-        state.timerInterval = setInterval(() => {
+        state.timerInterval = window.setInterval(() => {
           state.timerSeconds -= 1;
           const el = document.getElementById("timerDigits");
           if (el) el.textContent = formatTimer(Math.max(0, state.timerSeconds));
@@ -672,8 +573,8 @@ function bindScreenEvents() {
         <button class="btn btn-lime" id="closeModalBtn">Activate via GPay (Demo)</button>
         <button class="btn btn-ghost" id="closeModalBtn2">Continue Free Plan</button>
       `);
-      document.getElementById("closeModalBtn").onclick = closeModal;
-      document.getElementById("closeModalBtn2").onclick = closeModal;
+      getEl("closeModalBtn").onclick = closeModal;
+      getEl("closeModalBtn2").onclick = closeModal;
     };
   }
 
@@ -691,10 +592,10 @@ function bindScreenEvents() {
     };
   }
 
-  document.querySelectorAll("[data-toggle]").forEach((el) => {
+  document.querySelectorAll<HTMLElement>("[data-toggle]").forEach((el) => {
     el.onclick = () => {
       bumpTap();
-      const k = el.dataset.toggle;
+      const k = el.dataset.toggle as ToggleKey;
       state.toggles[k] = !state.toggles[k];
       render();
     };
@@ -710,7 +611,7 @@ function bindScreenEvents() {
         <p class="screen-sub">Google account linked cleanly AFTER the user saw value — zero mid-permission drop-off.</p>
         <button class="btn btn-lime" id="closeG">Done</button>
       `);
-      document.getElementById("closeG").onclick = closeModal;
+      getEl("closeG").onclick = closeModal;
     };
   }
   if (guestSaveBtn) {
@@ -721,38 +622,38 @@ function bindScreenEvents() {
         <p class="screen-sub">Your local shield stays active on-device. You can connect Google anytime from Settings.</p>
         <button class="btn btn-white" id="closeGuest">Continue</button>
       `);
-      document.getElementById("closeGuest").onclick = closeModal;
+      getEl("closeGuest").onclick = closeModal;
     };
   }
 
-  const slider = document.getElementById("screenSlider");
+  const slider = document.getElementById("screenSlider") as HTMLInputElement | null;
   if (slider) {
-    slider.oninput = (e) => {
-      state.sliderHours = parseFloat(e.target.value);
+    slider.oninput = () => {
+      state.sliderHours = parseFloat(slider.value);
       const lostMo = (state.sliderHours * 0.505).toFixed(1);
       const gainHrs = Math.max(1.0, state.sliderHours * 0.37).toFixed(1);
-      document.getElementById("sliderReadout").textContent = `${state.sliderHours.toFixed(1)} hrs / day`;
-      document.getElementById("lostMonths").textContent = `${lostMo} mo / yr`;
-      document.getElementById("gainHours").textContent = `+${gainHrs} hrs / day`;
-      document.getElementById("nextBtn").textContent = `Reclaim My ${lostMo} Months`;
+      getEl("sliderReadout").textContent = `${state.sliderHours.toFixed(1)} hrs / day`;
+      getEl("lostMonths").textContent = `${lostMo} mo / yr`;
+      getEl("gainHours").textContent = `+${gainHrs} hrs / day`;
+      getEl("nextBtn").textContent = `Reclaim My ${lostMo} Months`;
     };
   }
 
-  document.querySelectorAll("[data-lock]").forEach((el) => {
+  document.querySelectorAll<HTMLElement>("[data-lock]").forEach((el) => {
     el.onclick = () => {
       bumpTap();
-      const app = el.dataset.lock;
+      const app = el.dataset.lock ?? "";
       state.lockedApps[app] = !state.lockedApps[app];
       render();
     };
   });
 
-  document.querySelectorAll("[data-slot]").forEach((el) => {
+  document.querySelectorAll<HTMLElement>("[data-slot]").forEach((el) => {
     el.onclick = () => {
       bumpTap();
-      state.scheduleSlot = el.dataset.slot;
-      state.startHour = parseFloat(el.dataset.s);
-      state.endHour = parseFloat(el.dataset.e);
+      state.scheduleSlot = el.dataset.slot as ScheduleSlot;
+      state.startHour = parseFloat(el.dataset.s ?? "14");
+      state.endHour = parseFloat(el.dataset.e ?? "16.5");
       render();
     };
   });
@@ -761,10 +662,34 @@ function bindScreenEvents() {
   const sPlus = document.getElementById("startPlus");
   const eMinus = document.getElementById("endMinus");
   const ePlus = document.getElementById("endPlus");
-  if (sMinus) sMinus.onclick = () => { bumpTap(); state.startHour = Math.max(5, state.startHour - 0.5); render(); };
-  if (sPlus) sPlus.onclick = () => { bumpTap(); state.startHour = Math.min(state.endHour - 0.5, state.startHour + 0.5); render(); };
-  if (eMinus) eMinus.onclick = () => { bumpTap(); state.endHour = Math.max(state.startHour + 0.5, state.endHour - 0.5); render(); };
-  if (ePlus) ePlus.onclick = () => { bumpTap(); state.endHour = Math.min(23.5, state.endHour + 0.5); render(); };
+  if (sMinus) {
+    sMinus.onclick = () => {
+      bumpTap();
+      state.startHour = Math.max(5, state.startHour - 0.5);
+      render();
+    };
+  }
+  if (sPlus) {
+    sPlus.onclick = () => {
+      bumpTap();
+      state.startHour = Math.min(state.endHour - 0.5, state.startHour + 0.5);
+      render();
+    };
+  }
+  if (eMinus) {
+    eMinus.onclick = () => {
+      bumpTap();
+      state.endHour = Math.max(state.startHour + 0.5, state.endHour - 0.5);
+      render();
+    };
+  }
+  if (ePlus) {
+    ePlus.onclick = () => {
+      bumpTap();
+      state.endHour = Math.min(23.5, state.endHour + 0.5);
+      render();
+    };
+  }
 
   const gpayBtn = document.getElementById("gpayBtn");
   const parentBtn = document.getElementById("parentBtn");
@@ -776,7 +701,7 @@ function bindScreenEvents() {
         <p class="screen-sub">No misleading 'Gift' box — ₹1 mandate verified upfront, 7 days free, cancel in 1 tap.</p>
         <button class="btn btn-lime" id="closeC1">Close Preview</button>
       `);
-      document.getElementById("closeC1").onclick = closeModal;
+      getEl("closeC1").onclick = closeModal;
     };
   }
   if (parentBtn) {
@@ -787,48 +712,54 @@ function bindScreenEvents() {
         <p class="screen-sub">Sends a WhatsApp-ready UPI request explaining how Regain boosts ${state.exam} focus hours.</p>
         <button class="btn btn-white" id="closeC2">Got It</button>
       `);
-      document.getElementById("closeC2").onclick = closeModal;
+      getEl("closeC2").onclick = closeModal;
     };
   }
 }
 
-function renderRationale() {
+function renderRationale(): void {
   const data = RATIONALE[state.exp];
   const stepInfo = data.steps[state.step];
 
-  document.getElementById("rationaleBadge").textContent = `EXPERIMENT ${state.exp} · STEP ${state.step + 1} OF 4`;
-  document.getElementById("rationaleTitle").textContent = stepInfo.title;
-  document.getElementById("rationaleSummary").textContent = stepInfo.summary;
-  document.getElementById("metricBefore").textContent = data.before;
-  document.getElementById("metricAfter").textContent = data.after;
-  document.getElementById("tapCounter").textContent = String(state.taps);
+  getEl("rationaleBadge").textContent = `EXPERIMENT ${state.exp} · STEP ${state.step + 1} OF 4`;
+  getEl("rationaleTitle").textContent = stepInfo.title;
+  getEl("rationaleSummary").textContent = stepInfo.summary;
+  getEl("metricBefore").textContent = data.before;
+  getEl("metricAfter").textContent = data.after;
+  getEl("tapCounter").textContent = String(state.taps);
 
-  document.getElementById("rationaleBullets").innerHTML = stepInfo.bullets
+  getEl("rationaleBullets").innerHTML = stepInfo.bullets
     .map((b) => `<li>${b}</li>`)
     .join("");
 
-  document.getElementById("hypothesisText").textContent = data.hypothesis;
-  document.getElementById("kpiChips").innerHTML = data.kpis
+  getEl("hypothesisText").textContent = data.hypothesis;
+  getEl("kpiChips").innerHTML = data.kpis
     .map((k) => `<span class="kpi-chip">${k}</span>`)
     .join("");
 
-  document.getElementById("stepDots").innerHTML = [0, 1, 2, 3]
-    .map((i) => `<button class="dot ${state.step === i ? "active" : ""}" data-jump="${i}" aria-label="Step ${i + 1}"></button>`)
+  getEl("stepDots").innerHTML = [0, 1, 2, 3]
+    .map(
+      (i) =>
+        `<button class="dot ${state.step === i ? "active" : ""}" data-jump="${i}" aria-label="Step ${i + 1}"></button>`
+    )
     .join("");
 
-  document.getElementById("stepJumpRow").innerHTML = data.steps
-    .map((s, i) => `<button class="jump-btn ${state.step === i ? "active" : ""}" data-jump="${i}">${i + 1}. ${s.title.split("·")[1].trim()}</button>`)
+  getEl("stepJumpRow").innerHTML = data.steps
+    .map(
+      (s, i) =>
+        `<button class="jump-btn ${state.step === i ? "active" : ""}" data-jump="${i}">${i + 1}. ${s.title.split("·")[1].trim()}</button>`
+    )
     .join("");
 
-  document.querySelectorAll("[data-jump]").forEach((btn) => {
+  document.querySelectorAll<HTMLElement>("[data-jump]").forEach((btn) => {
     btn.onclick = () => {
       bumpTap();
-      goStep(parseInt(btn.dataset.jump, 10));
+      goStep(parseInt(btn.dataset.jump ?? "0", 10));
     };
   });
 }
 
-function resetCurrentFlow() {
+function resetCurrentFlow(): void {
   stopTimer();
   state.step = 0;
   state.taps = 0;
@@ -840,18 +771,18 @@ function resetCurrentFlow() {
   render();
 }
 
-function render() {
-  document.querySelectorAll(".exp-tab").forEach((tab) => {
+function render(): void {
+  document.querySelectorAll<HTMLElement>(".exp-tab").forEach((tab) => {
     tab.classList.toggle("active", tab.dataset.exp === state.exp);
   });
   renderScreen();
   renderRationale();
 }
 
-document.querySelectorAll(".exp-tab").forEach((tab) => {
+document.querySelectorAll<HTMLElement>(".exp-tab").forEach((tab) => {
   tab.onclick = () => {
     stopTimer();
-    state.exp = tab.dataset.exp;
+    state.exp = (tab.dataset.exp as ExperimentId) ?? "A";
     state.step = 0;
     state.taps = 0;
     closeModal();
@@ -859,6 +790,6 @@ document.querySelectorAll(".exp-tab").forEach((tab) => {
   };
 });
 
-document.getElementById("resetBtn").onclick = resetCurrentFlow;
+getEl("resetBtn").onclick = resetCurrentFlow;
 
 render();

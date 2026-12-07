@@ -8,7 +8,7 @@
 
 | Deliverable | Where to Open | What's Inside |
 | :--- | :--- | :--- |
-| **Live Clickable Prototype (All 3 Versions)** | [Open `index.html`](./index.html) *(or run locally / deploy to Vercel or GitHub Pages)* | Interactive mobile simulator for **Exp A**, **Exp B**, and **Exp C** with live screen-time math, simulated Android Settings spotlight, tactile distraction locks, 2-min focus sprint timer, and a live **"What Changed & Why"** reviewer drawer. |
+| **Live Clickable Prototype (All 3 Versions)** | [Open `index.html`](./index.html) *(TypeScript + Vite app deployed on Vercel)* | Interactive TypeScript mobile simulator for **Exp A**, **Exp B**, and **Exp C** with live screen-time math, simulated Android Settings spotlight, tactile distraction locks, 2-min focus sprint timer, and a live **"What Changed & Why"** reviewer drawer. |
 | **Figma Design & Interactive Prototype** | [Open Figma File](https://www.figma.com/design/8WkiqyWWlZGh8Z3Nta1cgi/Untitled?node-id=0-1) | Componentized dark-emerald Design System (`Regain Tokens` + reusable components) + **3 wired Prototype Flows** (5 screens each, `PUSH LEFT` / `DISSOLVE` / `BACK` navigation). |
 | **Founder-Ready Case Study** | [Read `CASE_STUDY.md`](./CASE_STUDY.md) | Full audit of Regain's live Android onboarding recording, 10 observed drop-off risks, experiment hypotheses, metrics to track, and recommended ship sequence. |
 | **Figma Spec & Prototype Map** | [Read `FIGMA.md`](./FIGMA.md) | Node map of the Design System, all 3 Figma Sections, and wired prototype transitions. |
@@ -41,16 +41,10 @@ Rather than proposing one monolithic redesign, I broke the highest-impact slice 
 
 ---
 
-## Running & Deploying the Prototype Locally
-
-Zero build tools or dependencies required (`HTML5 + CSS3 + Vanilla JS`):
+## Running & Building Locally (TypeScript + Vite)
 
 ```bash
-# Run locally on port 4173
-python3 -m http.server 4173
-# Open http://localhost:4173
+npm install
+npm run dev      # Start local Vite dev server
+npm run build    # Strict TypeScript type-check (tsc --noEmit) + production build
 ```
-
-To publish a live URL in seconds:
-- **GitHub Pages:** Enable Pages in repository **Settings → Pages → Deploy from branch (`main` / root)**.
-- **Vercel / Netlify:** Connect this repo or run `vercel --prod` — serves `index.html` directly at `/`.
